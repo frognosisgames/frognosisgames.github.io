@@ -11,18 +11,16 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090612'/%3E%3Cpath d='M32 8c-10 0-17 7-17 16 0 7 4 11 7 15h20c3-4 7-8 7-15 0-9-7-16-17-16z' fill='%23a2cc4e' stroke='%23111a0b' stroke-width='3'/%3E%3Cpath d='M32 22c-6 0-9 4-9 8 0 4 3 6 4 9h10c1-3 4-5 4-9 0-4-3-8-9-8z' fill='%23f4ff7a'/%3E%3Crect x='23' y='40' width='18' height='14' rx='4' fill='%23d8d9cf' stroke='%23111a0b' stroke-width='3'/%3E%3C/svg%3E">
     <title>Frognosis Games | Enlaces Oficiales</title>
 
-    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <!-- tailwind css para diseno responsivo y utilidades -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Changa One + Plus Jakarta Sans -->
+    <!-- google fonts: changa one + plus jakarta sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
-        /* =====================================================================
-           ESTILOS GENERALES Y ATMÓSFERA NOCTURNA (FROGNOSIS GAMES)
-           ===================================================================== */
+        /* estilos generales y atmosfera nocturna (frognosis games) */
         :root {
             --bg-abyss: #090612;
             --frog-olive: #a2cc4e;
@@ -54,7 +52,7 @@
             letter-spacing: 0.03em;
         }
 
-        /* Canvas interactivo a pantalla completa */
+        /* canvas interactivo a pantalla completa */
         #sceneCanvas {
             position: fixed;
             inset: 0;
@@ -65,13 +63,13 @@
             cursor: crosshair;
         }
 
-        /* Capa de interfaz en primer plano */
+        /* capa de interfaz en primer plano */
         .ui-layer {
             position: relative;
             z-index: 10;
             width: 100%;
             height: 100%;
-            pointer-events: none; /* Permite que los toques vacíos lleguen al canvas */
+            pointer-events: none; /* permite que los toques vacios lleguen al canvas */
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -82,9 +80,7 @@
             pointer-events: auto;
         }
 
-        /* =====================================================================
-           BOTONES PROMOCIONALES BIEN ILUMINADOS EN LA OSCURIDAD
-           ===================================================================== */
+        /* botones promocionales bien iluminados en la oscuridad */
         .lit-btn {
             position: relative;
             background: linear-gradient(145deg, rgba(28, 22, 44, 0.94), rgba(16, 12, 27, 0.96));
@@ -111,7 +107,7 @@
             transform: scale(0.97);
         }
 
-        /* Destello especial al recibir el lengüetazo */
+        /* destello especial al recibir el lenguetazo */
         .lit-btn.tongue-hit {
             border-color: #ff758f !important;
             box-shadow:
@@ -120,7 +116,7 @@
             transform: scale(0.96);
         }
 
-        /* Botón principal destacado (itch.io / Demo) */
+        /* boton principal destacado (itch.io / demo) */
         .lit-btn-primary {
             background: linear-gradient(145deg, rgba(31, 69, 41, 0.95), rgba(17, 38, 23, 0.97));
             border: 1.5px solid rgba(162, 204, 78, 0.72);
@@ -130,7 +126,7 @@
                 inset 0 1px 1px rgba(226, 255, 168, 0.28);
         }
 
-        /* HUD de Score iluminado */
+        /* hud de score iluminado */
         .score-pill {
             background: rgba(16, 12, 26, 0.88);
             border: 1.5px solid rgba(254, 240, 138, 0.35);
@@ -148,9 +144,7 @@
             animation: scoreBump 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
         }
 
-        /* =====================================================================
-           GLOBO DE TEXTO TIPO CÓMIC PARA LOS HITOS (5.000 Y 10.000 PUNTOS)
-           ===================================================================== */
+        /* globo de texto tipo comic para los hitos (5.000 y 10.000 puntos) */
         .speech-bubble {
             position: fixed;
             z-index: 15;
@@ -187,9 +181,7 @@
             z-index: 1;
         }
 
-        /* =====================================================================
-           ENTRADA SUAVE, BRILLO EN EL BOTÓN PRINCIPAL Y ACCESIBILIDAD
-           ===================================================================== */
+        /* entrada suave, brillo en el boton principal y accesibilidad */
         @keyframes riseIn {
             from { opacity: 0; transform: translateY(16px); }
             to   { opacity: 1; transform: none; }
@@ -200,7 +192,7 @@
             to   { opacity: 1; transform: none; }
         }
 
-        /* "backwards": solo afecta antes de empezar, así no pisa el hover */
+        /* "backwards": solo afecta antes de empezar, asi no pisa el hover */
         .lit-btn { animation: riseIn 0.65s cubic-bezier(0.22, 1.2, 0.36, 1) backwards; }
         .ui-layer header { animation: fadeDown 0.8s ease backwards; }
 
@@ -233,7 +225,7 @@
             .lit-btn, .ui-layer header, .lit-btn-primary::after { animation: none !important; }
         }
 
-        /* Contraste del header cuando el entorno ya está casi blanco (rana muy brillante) */
+        /* contraste del header cuando el entorno ya esta casi blanco (rana muy brillante) */
         body.bright-mode .brand-title {
             color: #1f4529 !important;
             text-shadow: 0 2px 10px rgba(162, 204, 78, 0.45) !important;
@@ -243,7 +235,7 @@
             color: #3f5238 !important;
         }
 
-        /* El input del nombre sí tiene que poder seleccionarse / escribirse */
+        /* el input del nombre si tiene que poder seleccionarse / escribirse */
         .name-input {
             user-select: text;
             -webkit-user-select: text;
@@ -252,14 +244,10 @@
 </head>
 <body>
 
-    <!-- =========================================================================
-         CANVAS DE ESCENA: LÁMPARA PENDULAR, RANA EN PENUMBRA, LUCIÉRNAGAS Y LENGUA
-         ========================================================================= -->
+    <!-- canvas de escena: lampara pendular, rana en penumbra, luciernagas y lengua -->
     <canvas id="sceneCanvas" role="img" aria-label="Una rana con forma de foco atrapa luciérnagas bajo una lámpara colgante"></canvas>
 
-    <!-- =========================================================================
-         GLOBO DE TEXTO INTERACTIVO (HITOS 5.000 Y 10.000 PUNTOS)
-         ========================================================================= -->
+    <!-- globo de texto interactivo (hitos 5.000 y 10.000 puntos) -->
     <div
         id="speechBubble"
         role="status"
@@ -267,7 +255,7 @@
         class="speech-bubble hidden px-4 py-2.5 max-w-[270px] sm:max-w-[320px] text-center">
         <p id="speechText" class="text-xs sm:text-sm font-extrabold leading-snug text-[#0c170e]"></p>
 
-        <!-- Pedido de nombre al llegar a 10.000 -->
+        <!-- pedido de nombre al llegar a 10.000 -->
         <div id="nameRow" class="hidden mt-2 flex items-center gap-2">
             <input
                 id="nameInput"
@@ -296,14 +284,12 @@
         </div>
     </div>
 
-    <!-- =========================================================================
-         INTERFAZ SUPERPUESTA (HUD + BOTONES ILUMINADOS)
-         ========================================================================= -->
+    <!-- interfaz superpuesta (hud + botones iluminados) -->
     <div class="ui-layer sm:p-6">
 
-        <!-- BARRA SUPERIOR: MARCA DEL ESTUDIO + CONTROLES Y SCORE ARRIBA A LA DERECHA -->
+        <!-- barra superior: marca del estudio + controles y score arriba a la derecha -->
         <header class="w-full max-w-2xl mx-auto flex items-start justify-between gap-2">
-            <!-- Marca sutil arriba a la izquierda -->
+            <!-- marca sutil arriba a la izquierda -->
             <div class="pt-1">
                 <h1 class="brand-title font-brand text-xl sm:text-2xl text-[#a2cc4e] drop-shadow-[0_2px_10px_rgba(162,204,78,0.3)] leading-none transition-colors duration-700">
                     FROGNOSIS GAMES
@@ -313,9 +299,9 @@
                 </span>
             </div>
 
-            <!-- Controles y Score arriba a la derecha -->
+            <!-- controles y score arriba a la derecha -->
             <div class="interactive-ui flex items-center gap-2">
-                <!-- Selector ES/EN compacto -->
+                <!-- selector es/en compacto -->
                 <button
                     id="langBtn"
                     type="button"
@@ -324,7 +310,7 @@
                     ES
                 </button>
 
-                <!-- Botón Sonido ON/OFF -->
+                <!-- boton sonido on/off -->
                 <button
                     id="soundBtn"
                     type="button"
@@ -342,7 +328,7 @@
                     </svg>
                 </button>
 
-                <!-- Marcador Score -->
+                <!-- marcador score -->
                 <div class="score-pill px-3.5 py-1.5 rounded-full flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fef08a] animate-pulse"></span>
                     <span class="text-xs sm:text-sm font-extrabold tracking-wide text-amber-100">
@@ -352,12 +338,12 @@
             </div>
         </header>
 
-        <!-- ZONA INFERIOR: INSTRUCCIÓN SUTIL + BOTONES PROMOCIONALES BIEN ILUMINADOS -->
+        <!-- zona inferior: instruccion sutil + botones promocionales bien iluminados -->
         <section class="w-full max-w-md mx-auto flex flex-col items-center gap-2.5 pb-1 sm:pb-3">
-            <!-- Grid de botones iluminados en primer plano -->
+            <!-- grid de botones iluminados en primer plano -->
             <div class="interactive-ui w-full grid grid-cols-1 gap-2.5">
 
-                <!-- Botón 1: Demo itch.io -->
+                <!-- boton 1: demo itch.io -->
                 <a
                     href="https://frognosisgames.itch.io/opus-spokys"
                     target="_blank"
@@ -393,9 +379,9 @@
                     </svg>
                 </a>
 
-                <!-- Fila inferior de 2 columnas para ahorrar espacio vertical y dejar ver a la rana -->
+                <!-- fila inferior de 2 columnas para ahorrar espacio vertical y dejar ver a la rana -->
                 <div class="grid grid-cols-2 gap-2.5">
-                    <!-- Botón 2: Instagram -->
+                    <!-- boton 2: instagram -->
                     <a
                         href="https://www.instagram.com/frognosisdev/"
                         target="_blank"
@@ -417,7 +403,7 @@
                         </div>
                     </a>
 
-                    <!-- Botón 3: Apoyar / Meta Steam $100 -->
+                    <!-- boton 3: apoyar / meta steam $100 -->
                     <a
                         href="https://ko-fi.com/frognosisgames"
                         target="_blank"
@@ -438,7 +424,7 @@
                     </a>
                 </div>
 
-                <!-- Botón 4: Comunidad Discord -->
+                <!-- boton 4: comunidad discord -->
                 <a
                     href="https://discord.gg/bA6CUWe5ue"
                     target="_blank"
@@ -469,13 +455,9 @@
         </section>
     </div>
 
-    <!-- =========================================================================
-         MOTOR DE RENDERIZADO 2D, FÍSICA DE LÁMPARA PENDULAR, RANA Y AUDIO SINTETIZADO
-         ========================================================================= -->
+    <!-- motor de renderizado 2d, fisica de lampara pendular, rana y audio sintetizado -->
     <script>
-        /**
-         * CONFIGURACIÓN DE TRADUCCIONES (ES / EN)
-         */
+        // configuracion de traducciones (es / en)
         const TRANSLATIONS = {
             es: {
                 subtitle: "Estudio Indie",
@@ -532,9 +514,9 @@
         let activeBubbleType = null; // null | "5k" | "10k"
         let bubble5kTimeout = null;
 
-        // Brillo suavizado (0 → 1) y estado del formulario de 10k
+        // brillo suavizado (0 -> 1) y estado del formulario de 10k
         let glowShown = 0;
-        let playMaxY = 500; // límite inferior de vuelo de las luciérnagas (sobre los botones)
+        let playMaxY = 500; // limite inferior de vuelo de las luciernagas (sobre los botones)
         let brightMode = false;
         let bubbleStage = "ask"; // "ask" | "thanks"
         let submittedName = "";
@@ -544,12 +526,10 @@
 
         const CONTACT_EMAIL = "frognosisdev@gmail.com";
 
-        // ---------------------------------------------------------------
-        // AVISO DE 10K POR CORREO (Web3Forms, gratis)
-        // 1) Entrá a https://web3forms.com, poné frognosisdev@gmail.com y te llega una "Access Key".
-        // 2) Pegala acá abajo entre las comillas.
-        // Mientras esté vacía, la rana NO pide el nombre: solo muestra el mensaje de la insignia.
-        // ---------------------------------------------------------------
+        // aviso de 10k por correo (web3forms, gratis)
+        // 1) entra a https://web3forms.com, pone frognosisdev@gmail.com y te llega una "access key".
+        // 2) pegala aca abajo entre las comillas.
+        // mientras este vacia, la rana no pide el nombre: solo muestra el mensaje de la insignia.
         const WEB3FORMS_KEY = "71716b98-5646-4a55-af02-77b89e9df8ff";
         const NAME_FORM_ENABLED = WEB3FORMS_KEY.trim() !== "";
         const MAIL_ENDPOINT = "https://api.web3forms.com/submit";
@@ -559,7 +539,7 @@
             return x * x * (3 - 2 * x);
         };
 
-        // Referencias DOM
+        // referencias dom
         const canvas = document.getElementById("sceneCanvas");
         const ctx = canvas.getContext("2d");
         const scoreValueEl = document.getElementById("scoreValue");
@@ -576,14 +556,12 @@
         const sendNameBtn = document.getElementById("sendNameBtn");
         const sendNoteEl = document.getElementById("sendNote");
 
-        // Dimensiones lógicas del viewport
+        // dimensiones logicas del viewport
         let width = window.innerWidth;
         let height = window.innerHeight;
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        // =====================================================================
-        // MOTOR DE AUDIO SINTETIZADO (WEB AUDIO API - SIN ARCHIVOS EXTERNOS)
-        // =====================================================================
+        // motor de audio sintetizado (web audio api - sin archivos externos)
         let audioCtx = null;
 
         function ensureAudio() {
@@ -592,6 +570,8 @@
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 if (AudioContextClass) {
                     audioCtx = new AudioContextClass();
+                    // ios safari: que el audio suene aunque el switch de silencio este activado
+                    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
                 }
             }
             if (audioCtx && audioCtx.state === "suspended") {
@@ -600,11 +580,11 @@
             return audioCtx;
         }
 
-        // ---------- Pequeño sintetizador reutilizable ----------
+        // pequeno sintetizador reutilizable
         let noiseBuffer = null;
         let masterBus = null;
 
-        // Bus maestro con compresor: junta y nivela los sonidos sintetizados
+        // bus maestro con compresor: junta y nivela los sonidos sintetizados
         function getMasterBus(ac) {
             if (!masterBus) {
                 const comp = ac.createDynamicsCompressor();
@@ -682,7 +662,7 @@
             src.stop(t + o.dur + 0.1);
         }
 
-        // Voz de croar: onda con pulsos de amplitud pasada por un filtro de formante
+        // voz de croar: onda con pulsos de amplitud pasada por un filtro de formante
         function synthCroak(ac, t, o) {
             const osc = ac.createOscillator();
             osc.type = o.type || "sawtooth";
@@ -714,7 +694,7 @@
             osc.stop(t + o.dur + 0.1);
         }
 
-        /** Lengüetazo: "slurp" jugoso */
+        // lenguetazo: "slurp" jugoso
         function playTongueSound() {
             const ac = ensureAudio();
             if (!ac) return;
@@ -725,7 +705,7 @@
             } catch (e) {}
         }
 
-        /** Croar cute de la rana en reposo (solo suena si el audio ya fue habilitado por un toque) */
+        // croar cute de la rana en reposo (solo suena si el audio ya fue habilitado por un toque)
         function playCroakSound() {
             if (!isSoundOn || !audioCtx || audioCtx.state !== "running") return;
             try {
@@ -736,7 +716,7 @@
             } catch (e) {}
         }
 
-        /** Pop cuando la lengua se pega a la lámpara */
+        // pop cuando la lengua se pega a la lampara
         function playStickSound() {
             const ac = ensureAudio();
             if (!ac) return;
@@ -747,7 +727,7 @@
             } catch (e) {}
         }
 
-        /** Resorte cuando la lámpara se suelta */
+        // resorte cuando la lampara se suelta
         function playBoingSound() {
             const ac = ensureAudio();
             if (!ac) return;
@@ -757,16 +737,14 @@
             } catch (e) {}
         }
 
-        /**
-         * Sonido burbujeante y cálido al comer una luciérnaga ("¡Gulp-ding!")
-         */
+        // sonido burbujeante y calido al comer una luciernaga ("gulp-ding!")
         function playEatSound() {
             const ac = ensureAudio();
             if (!ac) return;
             try {
                 const now = ac.currentTime;
 
-                // 1. Pop / Gulp grave-medio
+                // 1. pop / gulp grave-medio
                 const popOsc = ac.createOscillator();
                 const popGain = ac.createGain();
                 popOsc.type = "sine";
@@ -782,7 +760,7 @@
                 popOsc.start(now);
                 popOsc.stop(now + 0.13);
 
-                // 2. Destello mágico agudo por los +100 puntos
+                // 2. destello magico agudo por los +100 puntos
                 const chimeNotes = [783.99, 1046.5];
                 chimeNotes.forEach((freq, idx) => {
                     const t = now + 0.06 + idx * 0.055;
@@ -803,9 +781,7 @@
             } catch (e) {}
         }
 
-        /**
-         * Fanfarria luminosa para los hitos de 5.000 y 10.000 puntos
-         */
+        // fanfarria luminosa para los hitos de 5.000 y 10.000 puntos
         function playMilestoneSound(isFinale = false) {
             const ac = ensureAudio();
             if (!ac) return;
@@ -834,9 +810,7 @@
             } catch (e) {}
         }
 
-        // =====================================================================
-        // GESTIÓN DE GLOBOS DE TEXTO DE HITOS (5.000 Y 10.000 PUNTOS)
-        // =====================================================================
+        // gestion de globos de texto de hitos (5.000 y 10.000 puntos)
         function updateSpeechBubblePosition() {
             if (!activeBubbleType) return;
             const offsetY = 82 * frog.scale;
@@ -897,16 +871,14 @@
                     }
                 }, 4800);
             } else if (type === "10k") {
-                // En escritorio enfocamos el campo; en celular no, para no abrir el teclado de golpe
+                // en escritorio enfocamos el campo; en celular no, para no abrir el teclado de golpe
                 if (NAME_FORM_ENABLED && !window.matchMedia("(pointer: coarse)").matches) {
                     setTimeout(() => nameInputEl.focus(), 150);
                 }
             }
         }
 
-        // =====================================================================
-        // ENVÍO AUTOMÁTICO DEL NOMBRE AL CORREO (ASUNTO "10k")
-        // =====================================================================
+        // envio automatico del nombre al correo (asunto "10k")
         async function sendTenKEmail(name) {
             const ctrl = new AbortController();
             const timer = setTimeout(() => ctrl.abort(), 12000);
@@ -966,29 +938,27 @@
             renderBubble();
         }
 
-        // =====================================================================
-        // ESTADO DE LA ESCENA: LÁMPARA, RANA, LENGUA, LUCIÉRNAGAS Y POPUPS
-        // =====================================================================
+        // estado de la escena: lampara, rana, lengua, luciernagas y popups
         const lamp = {
             pivotX: 0,
             pivotY: -10,
-            cordLength: 115,   // largo visual de la lámpara en reposo
-            restLen: 100,      // largo natural del cable elástico
+            cordLength: 115,   // largo visual de la lampara en reposo
+            restLen: 100,      // largo natural del cable elastico
             angle: 0,
             bulbX: 0,
             bulbY: 0,
             vx: 0,
             vy: 0,
-            stuck: false,      // la lengua de la rana está pegada a la lámpara
+            stuck: false,      // la lengua de la rana esta pegada a la lampara
             init: false
         };
 
-        // Física: péndulo con cable elástico (como un yo-yo colgando)
-        const LAMP_G = 274;            // gravedad (px/s²)
+        // fisica: pendulo con cable elastico (como un yo-yo colgando)
+        const LAMP_G = 274;            // gravedad (px/s2)
         const LAMP_K = 14;             // rigidez del cable
         const LAMP_DRAG = 0.45;        // roce con el aire
         const LAMP_RADIAL_DAMP = 2.2;  // amortigua el rebote del cable
-        const LAMP_HOLD = 0.55;        // cuánto tira la rana antes de soltar (s)
+        const LAMP_HOLD = 0.55;        // cuanto tira la rana antes de soltar (s)
 
         const frog = {
             x: 0,
@@ -1006,7 +976,7 @@
             croakTimer: 0,
             croakOpen: 0,
             nextCroak: 1.5,
-            // animación de la boca (resorte) y tiempo para los brillitos
+            // animacion de la boca (resorte) y tiempo para los brillitos
             mPos: 0, mVel: 0, mWide: 0, mRound: 0, t: 0
         };
 
@@ -1017,8 +987,8 @@
             targetX: 0,
             targetY: 0,
             caughtFirefly: null,
-            aimLamp: false,   // el toque fue sobre la lámpara: la lengua la sigue mientras se mueve
-            stuck: false,     // pegada a la lámpara
+            aimLamp: false,   // el toque fue sobre la lampara: la lengua la sigue mientras se mueve
+            stuck: false,     // pegada a la lampara
             holdTimer: 0
         };
 
@@ -1039,7 +1009,7 @@
             canvas.height = Math.floor(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // Posicionar pivote de la lámpara arriba al centro
+            // posicionar pivote de la lampara arriba al centro
             const oldCord = lamp.cordLength;
             const relX = lamp.bulbX - lamp.pivotX;
             const relY = lamp.bulbY - lamp.pivotY;
@@ -1048,7 +1018,7 @@
             lamp.cordLength = Math.max(80, Math.min(150, height * 0.19));
             lamp.restLen = lamp.cordLength - LAMP_G / LAMP_K;
             if (!lamp.init) {
-                // arranca ya meciéndose, inclinada hacia un costado
+                // arranca ya meciendose, inclinada hacia un costado
                 lamp.bulbX = lamp.pivotX + Math.sin(0.5) * lamp.cordLength;
                 lamp.bulbY = lamp.pivotY + Math.cos(0.5) * lamp.cordLength;
                 lamp.vx = 0;
@@ -1062,11 +1032,11 @@
                 lamp.vy *= sc;
             }
 
-            // Posicionar a la rana en la zona central-media (despejada sobre los botones inferiores)
+            // posicionar a la rana en la zona central-media (despejada sobre los botones inferiores)
             layoutFrog();
         }
 
-        // Acomoda la rana en el espacio libre entre el encabezado y los botones (celular, tablet o escritorio)
+        // acomoda la rana en el espacio libre entre el encabezado y los botones (celular, tablet o escritorio)
         function layoutFrog() {
             const isMobile = width < 640;
             const topLimit = isMobile ? 78 : 92;
@@ -1077,7 +1047,7 @@
             const base = isMobile ? Math.min(1.02, width / 390) : Math.min(1.22, height / 680);
             frog.scale = Math.max(0.35, Math.min(base, avail / FROG_UNITS));
             frog.x = width * 0.5;
-            frog.y = topLimit + avail * 0.56 - 13.5 * frog.scale; // un poco más abajo, lejos de la lámpara
+            frog.y = topLimit + avail * 0.56 - 13.5 * frog.scale; // un poco mas abajo, lejos de la lampara
             frog.y = Math.min(frog.y, bottomLimit - 95 * frog.scale);
             playMaxY = Math.max(height * 0.3, Math.min(height * 0.72, sectionTop - 14));
             updateSpeechBubblePosition();
@@ -1085,7 +1055,7 @@
 
         function createFirefly(spawnAtEdge = false) {
             const margin = 36;
-            const maxY = playMaxY; // Mantenerlas en la zona jugable sobre los botones
+            const maxY = playMaxY; // mantenerlas en la zona jugable sobre los botones
             const minY = Math.max(75, height * 0.12);
 
             let x, y;
@@ -1132,22 +1102,20 @@
             }
         }
 
-        // =====================================================================
-        // MECÁNICA DEL LENGÜETAZO Y CAPTURA DE LUCIÉRNAGAS
-        // =====================================================================
+        // mecanica del lenguetazo y captura de luciernagas
         function triggerTongueShot(clientX, clientY) {
-            // Al llegar a 10.000 puntos la rana está llena y ya no interactúa más
+            // al llegar a 10.000 puntos la rana esta llena y ya no interactua mas
             if (reached10k) return;
 
             ensureAudio();
 
-            // Si estaba pegada a la lámpara, la suelta para disparar de nuevo
+            // si estaba pegada a la lampara, la suelta para disparar de nuevo
             if (tongue.stuck) {
                 tongue.stuck = false;
                 lamp.stuck = false;
             }
 
-            // Si todavía estaba trayendo una luciérnaga, la comemos ya mismo:
+            // si todavia estaba trayendo una luciernaga, la comemos ya mismo:
             // antes se "olvidaba" de ella y quedaba congelada (caught = true) para siempre.
             if (tongue.active && tongue.caughtFirefly) {
                 const pending = tongue.caughtFirefly;
@@ -1156,7 +1124,7 @@
                 if (reached10k) return;
             }
 
-            // Si ya estaba disparando, reiniciamos rápido para que responda ágil al tap
+            // si ya estaba disparando, reiniciamos rapido para que responda agil al tap
             tongue.active = true;
             tongue.phase = "extending";
             tongue.progress = 0.08;
@@ -1164,7 +1132,7 @@
             tongue.targetY = clientY;
             tongue.caughtFirefly = null;
             tongue.stuck = false;
-            // Si tocaste cerca de la lámpara, la lengua apunta a ella aunque se esté moviendo
+            // si tocaste cerca de la lampara, la lengua apunta a ella aunque se este moviendo
             tongue.aimLamp = Math.hypot(clientX - lamp.bulbX, clientY - (lamp.bulbY + 4)) < 62;
             if (tongue.aimLamp) {
                 tongue.targetX = lamp.bulbX;
@@ -1172,7 +1140,7 @@
             }
             frog.mouthOpen = 1;
 
-            // Hacer que los ojos miren hacia el objetivo
+            // hacer que los ojos miren hacia el objetivo
             const dx = clientX - frog.x;
             const dy = clientY - frog.y;
             const dist = Math.hypot(dx, dy) || 1;
@@ -1185,7 +1153,7 @@
         function checkFireflyCatch(x, y) {
             if (tongue.caughtFirefly) return;
 
-            // Radio generoso para que se sienta cómodo tanto en mouse como en pantallas táctiles
+            // radio generoso para que se sienta comodo tanto en mouse como en pantallas tactiles
             const hitRadius = Math.max(34, 42 * frog.scale);
             let closest = null;
             let closestDist = hitRadius;
@@ -1227,7 +1195,7 @@
             playBoingSound();
         }
 
-        // Física de la lámpara: gravedad + cable elástico + roce, y el tirón de la lengua
+        // fisica de la lampara: gravedad + cable elastico + roce, y el tiron de la lengua
         function stepLamp(dt) {
             const n = Math.max(1, Math.min(10, Math.ceil(dt / 0.008)));
             const h = dt / n;
@@ -1252,7 +1220,7 @@
                 ay -= LAMP_DRAG * lamp.vy;
 
                 if (lamp.stuck) {
-                    // La rana tira de la lámpara hacia su boca
+                    // la rana tira de la lampara hacia su boca
                     const mx = mouthX - lamp.bulbX;
                     const my = mouthY - lamp.bulbY;
                     const md = Math.hypot(mx, my) || 1;
@@ -1260,7 +1228,7 @@
                     ax += (pull * mx) / md;
                     ay += (pull * my) / md;
                 } else {
-                    // Brisa suave: si el balanceo se apaga, la lámpara sigue meciéndose
+                    // brisa suave: si el balanceo se apaga, la lampara sigue meciendose
                     const th = Math.atan2(dx, dy);
                     const tx = dy / r;
                     const ty = -dx / r;
@@ -1280,7 +1248,7 @@
                 lamp.bulbY += lamp.vy * h;
             }
 
-            // Límites de pantalla (rebota suave)
+            // limites de pantalla (rebota suave)
             const minX = 14;
             const maxX = width - 14;
             const maxY = height * 0.9;
@@ -1299,20 +1267,20 @@
         }
 
         function onFireflyEaten(ff) {
-            // Sumar 100 puntos hasta un máximo de 10.000
+            // sumar 100 puntos hasta un maximo de 10.000
             score = Math.min(MAX_SCORE, score + 100);
             scoreValueEl.textContent = score;
             scoreValueEl.classList.remove("score-bump");
-            void scoreValueEl.offsetWidth; // reflow para reiniciar animación
+            void scoreValueEl.offsetWidth; // reflow para reiniciar animacion
             scoreValueEl.classList.add("score-bump");
 
-            // Animación de tragar feliz en la rana
+            // animacion de tragar feliz en la rana
             frog.gulpTimer = 0.45;
             frog.flash = 1;
             playEatSound();
             spawnSparks(frog.x, frog.y + FROG_MOUTH_DY * frog.scale, 10, 1);
 
-            // Texto flotante "+100" encima de la rana
+            // texto flotante "+100" encima de la rana
             floatingPopups.push({
                 x: frog.x + (Math.random() * 24 - 12),
                 y: frog.y - 68 * frog.scale,
@@ -1321,7 +1289,7 @@
                 vy: -48
             });
 
-            // Reemplazar la luciérnaga comida por una nueva desde el borde si aún no llegó a 10.000
+            // reemplazar la luciernaga comida por una nueva desde el borde si aun no llego a 10.000
             const idx = fireflies.indexOf(ff);
             if (idx !== -1) {
                 fireflies.splice(idx, 1);
@@ -1330,7 +1298,7 @@
                 }
             }
 
-            // Verificar hito de 5.000 puntos
+            // verificar hito de 5.000 puntos
             if (score >= HALF_SCORE && !reached5k) {
                 reached5k = true;
                 playMilestoneSound(false);
@@ -1338,10 +1306,10 @@
                 showSpeechBubble("5k");
             }
 
-            // Verificar hito final de 10.000 puntos
+            // verificar hito final de 10.000 puntos
             if (score >= MAX_SCORE && !reached10k) {
                 reached10k = true;
-                fireflies.length = 0; // Todas las luciérnagas fueron absorbidas
+                fireflies.length = 0; // todas las luciernagas fueron absorbidas
                 canvas.style.cursor = "default";
                 playMilestoneSound(true);
                 spawnSparks(frog.x, frog.y + 8 * frog.scale, 130, 2);
@@ -1349,13 +1317,11 @@
             }
         }
 
-        // =====================================================================
-        // ACTUALIZACIÓN DE FÍSICA Y ANIMACIONES (DELTA TIME)
-        // =====================================================================
+        // actualizacion de fisica y animaciones (delta time)
         let lastTime = performance.now();
 
         function update(dt, elapsed) {
-            // Brillo acumulado de la panza: 0.0 (0 pts) → 1.0 (10.000 pts), con suavizado
+            // brillo acumulado de la panza: 0.0 (0 pts) -> 1.0 (10.000 pts), con suavizado
             const glowTarget = Math.min(1, score / MAX_SCORE);
             glowShown += (glowTarget - glowShown) * Math.min(1, dt * 2.5);
             if (Math.abs(glowTarget - glowShown) < 0.0005) glowShown = glowTarget;
@@ -1367,15 +1333,15 @@
                 document.body.classList.toggle("bright-mode", brightMode);
             }
 
-            // Parpadeo
+            // parpadeo
             const bt = elapsed % 4.2;
             frog.eyeOpen = bt > 4.05 ? Math.max(0, 1 - Math.sin(((bt - 4.05) / 0.15) * Math.PI)) : 1;
 
-            // 1. Física de la lámpara de techo
+            // 1. fisica de la lampara de techo
             stepLamp(dt);
             lamp.angle = Math.atan2(lamp.bulbX - lamp.pivotX, lamp.bulbY - lamp.pivotY);
 
-            // 2. Cuánta luz de la lámpara recibe la rana (el haz sale en la dirección del cable)
+            // 2. cuanta luz de la lampara recibe la rana (el haz sale en la direccion del cable)
             const dirX = Math.sin(lamp.angle);
             const dirY = Math.cos(lamp.angle);
             const toX = frog.x - lamp.bulbX;
@@ -1390,10 +1356,10 @@
             }
             frog.lampFactor = lampF;
 
-            // Luz ambiente mínima + lámpara + luz propia de la panza
+            // luz ambiente minima + lampara + luz propia de la panza
             frog.illumination = Math.min(1, 0.16 + 0.84 * lampF + glowShown * 0.9);
 
-            // Croar de la rana en reposo, toques o no la pantalla
+            // croar de la rana en reposo, toques o no la pantalla
             frog.nextCroak -= dt;
             if (frog.nextCroak <= 0) {
                 startCroak();
@@ -1410,7 +1376,7 @@
                 frog.croakOpen = 0;
             }
 
-            // Boca con resorte: se abre suave, rebota un poquito y vuelve a la sonrisa del logo
+            // boca con resorte: se abre suave, rebota un poquito y vuelve a la sonrisa del logo
             frog.t = elapsed;
             {
                 const happyNow = frog.gulpTimer > 0 || reached10k;
@@ -1424,7 +1390,7 @@
                 frog.mRound += ((tongue.active ? 1 : 0) - frog.mRound) * Math.min(1, dt * 12);
             }
 
-            // 3. Respiración y temporizador de tragar de la rana
+            // 3. respiracion y temporizador de tragar de la rana
             frog.breathPhase += dt * 2.6;
             if (frog.gulpTimer > 0) {
                 frog.gulpTimer = Math.max(0, frog.gulpTimer - dt);
@@ -1435,7 +1401,7 @@
                 frog.lookY *= 0.92;
             }
 
-            // 4. Movimiento de la lengua
+            // 4. movimiento de la lengua
             if (tongue.active) {
                 const mouthX = frog.x;
                 const mouthY = frog.y + FROG_MOUTH_DY * frog.scale;
@@ -1451,7 +1417,7 @@
                     const tipY = mouthY + (tongue.targetY - mouthY) * p;
                     checkFireflyCatch(tipX, tipY);
 
-                    // ¿Se pegó a la lámpara?
+                    // se pego a la lampara?
                     if (tongue.phase === "extending" && !tongue.caughtFirefly) {
                         const dl = Math.hypot(tipX - lamp.bulbX, tipY - (lamp.bulbY + 4));
                         if (dl < 30 || (tongue.aimLamp && tongue.progress >= 1)) {
@@ -1489,7 +1455,7 @@
                 }
             }
 
-            // 5. Vuelo errático de luciérnagas
+            // 5. vuelo erratico de luciernagas
             const minY = Math.max(70, height * 0.11);
             const maxY = playMaxY;
             const margin = 28;
@@ -1503,7 +1469,7 @@
                 ff.vx += Math.cos(ff.wanderAngle) * 28 * dt;
                 ff.vy += Math.sin(ff.wanderAngle) * 24 * dt;
 
-                // Limitar velocidad máxima
+                // limitar velocidad maxima
                 const speed = Math.hypot(ff.vx, ff.vy);
                 if (speed > 52) {
                     ff.vx = (ff.vx / speed) * 52;
@@ -1513,14 +1479,14 @@
                 ff.x += ff.vx * dt;
                 ff.y += ff.vy * dt;
 
-                // Rebote suave en bordes de la zona jugable
+                // rebote suave en bordes de la zona jugable
                 if (ff.x < margin) { ff.x = margin; ff.vx = Math.abs(ff.vx); }
                 if (ff.x > width - margin) { ff.x = width - margin; ff.vx = -Math.abs(ff.vx); }
                 if (ff.y < minY) { ff.y = minY; ff.vy = Math.abs(ff.vy); }
                 if (ff.y > maxY) { ff.y = maxY; ff.vy = -Math.abs(ff.vy); }
             }
 
-            // 6. Motas de polvo flotando en el haz de luz
+            // 6. motas de polvo flotando en el haz de luz
             for (const m of dustMotes) {
                 m.y += m.vy * dt;
                 m.x += Math.sin(elapsed * 0.8 + m.phase) * 6 * dt;
@@ -1530,7 +1496,7 @@
                 }
             }
 
-            // 6b. Chispas
+            // 6b. chispas
             for (let i = sparks.length - 1; i >= 0; i--) {
                 const p = sparks[i];
                 p.life += dt;
@@ -1545,7 +1511,7 @@
                 p.y += p.vy * dt;
             }
 
-            // 7. Popups flotantes de "+100"
+            // 7. popups flotantes de "+100"
             for (let i = floatingPopups.length - 1; i >= 0; i--) {
                 const p = floatingPopups[i];
                 p.y += p.vy * dt;
@@ -1556,9 +1522,7 @@
             }
         }
 
-        // =====================================================================
-        // RENDERIZADO COMPLETO DE LA ESCENA
-        // =====================================================================
+        // renderizado completo de la escena
         function drawBackgroundAndFloor() {
             const bg = ctx.createLinearGradient(0, 0, 0, height);
             bg.addColorStop(0, "#100b1c");
@@ -1567,7 +1531,7 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, width, height);
 
-            // Textura ambiental sutil
+            // textura ambiental sutil
             const glow = ctx.createRadialGradient(width * 0.5, height * 0.55, 10, width * 0.5, height * 0.55, Math.max(width, height) * 0.62);
             glow.addColorStop(0, `rgba(89, 105, 48, ${0.08 + frog.illumination * 0.08})`);
             glow.addColorStop(1, "rgba(9, 6, 18, 0)");
@@ -1581,12 +1545,6 @@
             ctx.fillStyle = floor;
             ctx.fillRect(0, floorY, width, height - floorY);
 
-            ctx.strokeStyle = "rgba(162, 204, 78, 0.07)";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(0, floorY);
-            ctx.quadraticCurveTo(width * 0.5, floorY - 18, width, floorY);
-            ctx.stroke();
         }
 
         const LAMP_HALF_ANGLE = 0.5; // semiapertura del haz (rad)
@@ -1621,7 +1579,7 @@
             ctx.fillStyle = beam;
             ctx.fill();
 
-            // Charco de luz sobre la rana: más fuerte cuando la lámpara pasa justo encima
+            // charco de luz sobre la rana: mas fuerte cuando la lampara pasa justo encima
             const f = frog.lampFactor;
             if (f > 0.01) {
                 const px = frog.x;
@@ -1635,7 +1593,7 @@
             ctx.restore();
         }
 
-        // La luz de la panza ilumina todo el entorno y, al llegar a 10.000, lo deja blanco
+        // la luz de la panza ilumina todo el entorno y, al llegar a 10.000, lo deja blanco
         function drawBellyLight() {
             const g = effectiveGlow();
             const s = frog.scale;
@@ -1649,16 +1607,16 @@
             }
         }
 
-        // La rana se dibuja en un canvas aparte para poder "oscurecerla" según la luz que recibe
+        // la rana se dibuja en un canvas aparte para poder "oscurecerla" segun la luz que recibe
         const FROG_W = 260, FROG_H = 240, FROG_OX = 130, FROG_OY = 105, FROG_Q = 3;
-        const FROG_K = 1.25;          // tamaño interno de la rana
+        const FROG_K = 1.25;          // tamano interno de la rana
         const FROG_MOUTH_DY = -32;    // altura de la boca (de donde sale la lengua)
         const frogCanvas = document.createElement("canvas");
         frogCanvas.width = FROG_W * FROG_Q;
         frogCanvas.height = FROG_H * FROG_Q;
         const fctx = frogCanvas.getContext("2d");
 
-        // Formas de la rana: calcadas del logo oficial (silueta, borde, cuerpo, manitas, panza y rosca)
+        // formas de la rana: calcadas del logo oficial (silueta, borde, cuerpo, manitas, panza y rosca)
         const FS = (() => {
             const P = (d) => new Path2D(d);
             return {
@@ -1674,8 +1632,8 @@
             };
         })();
 
-        // Estrellita de brillo (4 puntas) para los ojos
-        // Patas: calcadas del logo oficial (hoja con lóbulo de pie), una a cada lado, detrás del cuerpo
+        // estrellita de brillo (4 puntas) para los ojos
+        // patas: calcadas del logo oficial (hoja con lobulo de pie), una a cada lado, detras del cuerpo
         const LEG = (() => {
             const P = (d) => new Path2D(d);
             return {
@@ -1723,7 +1681,7 @@
             const INK = "#2a2409";        // nariz y boca (como en el logo)
             const EYE = "#07060a";
 
-            // Sombra en el suelo
+            // sombra en el suelo
             ctx.save();
             ctx.translate(frog.x, frog.y + bob);
             ctx.scale(s, s);
@@ -1741,13 +1699,13 @@
             c.lineJoin = "round";
             c.lineCap = "round";
 
-            // Muslos (detrás del cuerpo: el contorno del cuerpo marca claramente dónde nacen)
+            // muslos (detras del cuerpo: el contorno del cuerpo marca claramente donde nacen)
             const thighGrad = c.createLinearGradient(0, 10, 0, 40);
             thighGrad.addColorStop(0, "#a3c049");
             thighGrad.addColorStop(1, "#97b83f");
             drawLegParts(c, LEG.thighs, thighGrad);
 
-            // Contorno negro limpio (incluye la puntita negra de la rosca), borde verde fino y cuerpo
+            // contorno negro limpio (incluye la puntita negra de la rosca), borde verde fino y cuerpo
             c.fillStyle = "#000";
             c.fill(FS.out);
             c.fillStyle = "#2a4a24";
@@ -1759,14 +1717,14 @@
             c.fillStyle = bodyGrad;
             c.fill(FS.lime);
 
-            // Panza en forma de foco (base; el brillo se suma después)
+            // panza en forma de foco (base; el brillo se suma despues)
             const bellyGrad = c.createRadialGradient(0, 2, 2, 0, 4, 30);
             bellyGrad.addColorStop(0, "#eef79a");
             bellyGrad.addColorStop(1, "#d3e84f");
             c.fillStyle = bellyGrad;
             c.fill(FS.belly);
 
-            // Rosca del foco
+            // rosca del foco
             for (const st of FS.stripes) {
                 const sg = c.createLinearGradient(0, st.y0, 0, st.y1);
                 sg.addColorStop(0, "#eceee4");
@@ -1775,10 +1733,10 @@
                 c.fill(st.p);
             }
 
-            // Pies al frente (con dedos), encima del cuerpo y del muslo
+            // pies al frente (con dedos), encima del cuerpo y del muslo
             drawLegParts(c, LEG.feet, "#a9c64d");
 
-            // ---- Ojos cute: grandes, brillantes y con reflejos (los brillos van después de la sombra) ----
+            // ojos cute: grandes, brillantes y con reflejos (los brillos van despues de la sombra)
             const eyes = [];
             const wide = 1 + 0.07 * Math.max(0, Math.min(1, frog.mPos));     // se agrandan un poquito al abrir la boca
             for (const side of [-1, 1]) {
@@ -1810,7 +1768,7 @@
                 }
             }
 
-            // Naricitas
+            // naricitas
             c.fillStyle = INK;
             for (const side of [-1, 1]) {
                 c.beginPath();
@@ -1818,7 +1776,7 @@
                 c.fill();
             }
 
-            // ---- Boca animada (forma del logo → se abre con resorte) ----
+            // boca animada (forma del logo -> se abre con resorte)
             {
                 const o = Math.max(0, frog.mPos);                 // apertura (con un poquito de rebote)
                 const wd = frog.mWide, rd = frog.mRound;          // sonrisa grande al tragar / "o" al disparar la lengua
@@ -1856,13 +1814,13 @@
                 c.stroke(mouth);
             }
 
-            // Sombra según la luz recibida (lámpara + brillo propio)
+            // sombra segun la luz recibida (lampara + brillo propio)
             c.globalCompositeOperation = "source-atop";
             c.fillStyle = `rgba(12, 9, 40, ${0.6 * (1 - frog.illumination)})`;
             c.fillRect(-200, -200, 400, 400);
             c.globalCompositeOperation = "source-over";
 
-            // Panza brillante: crece con el score
+            // panza brillante: crece con el score
             c.save();
             c.clip(FS.belly);
             c.globalCompositeOperation = "lighter";
@@ -1874,7 +1832,7 @@
             c.fillRect(-30, -25, 60, 60);
             c.restore();
 
-            // Brillitos de los ojos (uno grande y uno chico, sin estrellitas)
+            // brillitos de los ojos (uno grande y uno chico, sin estrellitas)
             c.fillStyle = "#ffffff";
             for (const [ex, ey] of eyes) {
                 if (happy || frog.eyeOpen < 0.5) continue;
@@ -1887,7 +1845,7 @@
                 c.fill();
             }
 
-            // Al canvas principal con respiración / "pop" al tragar
+            // al canvas principal con respiracion / "pop" al tragar
             const pop = (frog.gulpTimer > 0 ? 1 + Math.sin((frog.gulpTimer / 0.45) * Math.PI) * 0.06 : 1) + frog.croakOpen * 0.04;
             const k = Math.sin(frog.breathPhase) * 0.012;
             ctx.save();
@@ -1951,7 +1909,7 @@
                 }
             }
 
-            // Cuando el fondo se aclara, las luciérnagas se vuelven más doradas y con borde para seguir viéndose
+            // cuando el fondo se aclara, las luciernagas se vuelven mas doradas y con borde para seguir viendose
             const w = sm((effectiveGlow() - 0.45) / 0.55);
             for (const ff of fireflies) {
                 const pulse = 0.65 + Math.sin(ff.pulsePhase) * 0.35;
@@ -2005,7 +1963,7 @@
             }
         }
 
-        // Viñeta cinematográfica: oscurece los bordes y se va con el brillo de la rana
+        // vineta cinematografica: oscurece los bordes y se va con el brillo de la rana
         function drawVignette() {
             const a = 0.55 * (1 - sm(effectiveGlow() / 0.9));
             if (a <= 0.01) return;
@@ -2096,15 +2054,53 @@
             requestAnimationFrame(renderLoop);
         }
 
-        // =====================================================================
-        // CONTROLES, IDIOMA, SONIDO E INICIALIZACIÓN
-        // =====================================================================
+        // si el audio todavia no esta "running" (primer toque), el sonido espera a que arranque
+        // (max. 500 ms) en vez de perderse. asi el primer lenguetazo tambien suena.
+        function deferUntilRunning(fn) {
+            return function (...args) {
+                const ac = ensureAudio();
+                if (!ac) return;
+                if (ac.state === "running") return fn.apply(this, args);
+                const t0 = performance.now();
+                ac.resume().then(() => {
+                    if (ac.state === "running" && performance.now() - t0 < 500) fn.apply(this, args);
+                }).catch(() => {});
+            };
+        }
+        playTongueSound = deferUntilRunning(playTongueSound);
+        playStickSound = deferUntilRunning(playStickSound);
+        playBoingSound = deferUntilRunning(playBoingSound);
+        playEatSound = deferUntilRunning(playEatSound);
+        playMilestoneSound = deferUntilRunning(playMilestoneSound);
+
+        // controles, idioma, sonido e inicializacion
         canvas.addEventListener("pointerdown", (e) => {
             triggerTongueShot(e.clientX, e.clientY);
         });
 
-        // Los navegadores solo dejan sonar el audio después del primer toque: lo habilitamos en cualquier toque
-        document.addEventListener("pointerdown", () => ensureAudio(), { passive: true });
+        // los navegadores solo dejan sonar el audio despues del primer toque: lo habilitamos en cualquier toque
+        // se escuchan varios tipos de gesto: en ios/safari y chrome movil, pointerdown/touchstart no desbloquean
+        // el audio; hacen falta touchend / pointerup / click / keydown. se quitan solos cuando el audio ya corre.
+        const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
+        function removeUnlockListeners() {
+            UNLOCK_EVENTS.forEach((ev) => document.removeEventListener(ev, unlockAudio, true));
+        }
+        function unlockAudio() {
+            const ac = ensureAudio();
+            if (!ac) return;
+            try {
+                // un buffer silencioso termina de "despertar" el audio en ios
+                const src = ac.createBufferSource();
+                src.buffer = ac.createBuffer(1, 1, 22050);
+                src.connect(ac.destination);
+                src.start(0);
+            } catch (e) {}
+            if (ac.state === "running") { removeUnlockListeners(); return; }
+            ac.resume().then(() => {
+                if (ac.state === "running") removeUnlockListeners();
+            }).catch(() => {});
+        }
+        UNLOCK_EVENTS.forEach((ev) => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 
         document.querySelectorAll("[data-promo-link]").forEach((link) => {
             link.addEventListener("pointerdown", (e) => {
@@ -2159,27 +2155,27 @@
         });
 
         window.addEventListener("resize", () => {
-            // Con el teclado del celular abierto solo cambia el alto: no reiniciamos la escena
+            // con el teclado del celular abierto solo cambia el alto: no reiniciamos la escena
             if (document.activeElement === nameInputEl && width === window.innerWidth) return;
-            // Si solo cambia el alto (barra de direcciones del celular) no reiniciamos las luciérnagas
+            // si solo cambia el alto (barra de direcciones del celular) no reiniciamos las luciernagas
             const widthChanged = width !== window.innerWidth;
             resizeCanvas();
             if (widthChanged) initEntities();
         });
 
-        // Si los botones cambian de tamaño (fuentes, idioma, estilos que cargan), reacomodamos la rana
+        // si los botones cambian de tamano (fuentes, idioma, estilos que cargan), reacomodamos la rana
         const uiSection = document.querySelector(".ui-layer section");
         if (uiSection && "ResizeObserver" in window) {
             new ResizeObserver(() => layoutFrog()).observe(uiSection);
         }
         window.addEventListener("load", () => layoutFrog());
 
-        // Entrada escalonada de los botones
+        // entrada escalonada de los botones
         document.querySelectorAll("[data-promo-link]").forEach((el, i) => {
             el.style.animationDelay = `${0.25 + i * 0.12}s`;
         });
 
-        // Modo de prueba opcional: agregá ?test=5k o ?test=10k a la URL para arrancar cerca del hito
+        // modo de prueba opcional: agrega ?test=5k o ?test=10k a la url para arrancar cerca del hito
         const testParam = new URLSearchParams(location.search).get("test");
         if (testParam === "5k") score = 4900;
         if (testParam === "10k") score = 9900;
