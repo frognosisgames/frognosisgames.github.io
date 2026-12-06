@@ -2078,7 +2078,7 @@
             triggerTongueShot(e.clientX, e.clientY);
         });
 
-        // los navegadores solo dejan sonar el audio despues del primer toque: lo habilitamos en cualquier toque
+        // los navegadores solo dejan sonar el audio despues del primer toque: lo habilitamos en cualquier toques
         // se escuchan varios tipos de gesto: en ios/safari y chrome movil, pointerdown/touchstart no desbloquean
         // el audio; hacen falta touchend / pointerup / click / keydown. se quitan solos cuando el audio ya corre.
         const UNLOCK_EVENTS = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
